@@ -3,7 +3,8 @@ package com.hello.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
- 
+import java.util.List;
+
 import com.hello.models.Etudiant;
  
 public class EtudiantDAO {
@@ -25,6 +26,10 @@ public class EtudiantDAO {
             return false;
         }
     }
+	
+	public List[] getAll() {
+		
+	}
 	
 }
  

@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.hello.dao.EtudiantDAO;
 import com.hello.models.Etudiant;
 
 /**
@@ -18,14 +19,12 @@ import com.hello.models.Etudiant;
 public class EtudiantServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
-    /**
-     * @see HttpServlet#HttpServlet()
-     */
-    public EtudiantServlet() {
-        super();
-        // TODO Auto-generated constructor stub
+    private EtudiantDAO etudiantDAO;
+    
+    public void init() {
+    	etudiantDAO = new EtudiantDAO();
     }
-
+	
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
@@ -49,7 +48,21 @@ public class EtudiantServlet extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
+		// Récupérer les paramètres du formulaire
+		String nom = request.getParameter("nom");
+		String prenom = request.getParameter("prenom");
+		int age = Integer.parseInt(request.getParameter("age"));
+		double moyenne = Double.parseDouble(request.getParameter("moyenne"));
+		
+		Etudiant etudiant = new Etudiant(nom, prenom, age, moyenne);
+		
+		if(etudiantDAO.addEtudiant(etudiant)) {
+			request.setAttribute("message", "L'ajout est fait");
+			
+		}else {
+			request.setAttribute("erreur", "Problème lors de l'ajout");
+		}
+		
 		doGet(request, response);
 	}
 

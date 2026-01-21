@@ -34,7 +34,7 @@
     <!-- Formulaire d'ajout -->
     <div class="form-container">
         <h2>Ajouter un étudiant</h2>
-        <form method="post" action="etudiants">
+        <form method="post" action="etudiant">
             <input type="text" name="nom" placeholder="Nom" required>
             <input type="text" name="prenom" placeholder="Prénom" required>
             <input type="number" name="age" placeholder="Âge" min="1" max="100" required>
