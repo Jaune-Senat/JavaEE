@@ -39,9 +39,11 @@ public class EtudiantServlet extends HttpServlet {
         etudiants.add(new Etudiant("Laurent", "Luc", 22, 9.5));
         
         // Passer la liste à la JSP
-        request.setAttribute("etudiants", etudiants);
+        request.setAttribute("etudiants",etudiantDAO.getAllEtudiants());
+        
+        this.getServletContext().getRequestDispatcher("/WEB-INF/etudiants.jsp").forward(request, response);
 		
-		request.getRequestDispatcher("/WEB-INF/etudiants.jsp").forward(request, response);
+		//request.getRequestDispatcher("/WEB-INF/etudiants.jsp").forward(request, response);
 	}
 
 	/**

@@ -2,7 +2,10 @@ package com.hello.dao;
  
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.hello.models.Etudiant;
@@ -27,8 +30,22 @@ public class EtudiantDAO {
         }
     }
 	
-	public List[] getAll() {
-		
+	public List<Etudiant> getAllEtudiants() {
+		List<Etudiant> etudiants = new ArrayList<>();
+        String sql = "SELECT * FROM etudiants ORDER BY nom";
+        try (Connection conn = DatabaseConnection.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            while (rs.next()) {
+              etudiants.add(new Etudiant(rs.getString("nom"),
+            		  						rs.getString("prenom"),
+											rs.getInt("age"),
+											rs.getDouble("moyenne")));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return etudiants; 
 	}
 	
 }
